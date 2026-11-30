@@ -1,0 +1,27 @@
+# Default configuration for the Turkish VMWE identification project.
+seed: 13
+
+paths:
+  parseme_dir: data/raw/parseme13/TR
+  parseme_tools: tools/parseme
+  lexicon_dir: data/raw/lexicons
+  processed_dir: data/processed
+  background_db: data/processed/background.sqlite
+  models_dir: models
+  results_dir: results
+
+candidates:
+  # Dependency relations whose dependents may form a VMWE with the verb head.
+  deprels: [obj, obl, nsubj, compound, "compound:lvc", iobj]
+  # UPOS tags allowed for the non-verbal component.
+  dep_upos: [NOUN, PROPN, ADJ, ADV, PRON, NUM]
+  # Lexicon matching searches the verb's subtree up to this depth.
+  lexicon_max_depth: 2
+
+light_verbs: [et, ol, yap, ver, al, çek, at, kıl]
+
+background:
+  dataset: wikimedia/wikipedia
+  config: 20231101.tr
+  max_tokens: 25000000
+  stanza_batch_size: 64

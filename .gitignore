@@ -1,0 +1,19 @@
+# Environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Data and artifacts (never commit raw corpora; TDK data must not be distributed)
+data/raw/
+data/processed/
+models/
+*.sqlite
+*.sqlite-journal
+
+# Local tool settings
+.claude/settings.local.json
+
+# Office lock files
+~$*

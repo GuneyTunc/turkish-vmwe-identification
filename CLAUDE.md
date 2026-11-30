@@ -1,0 +1,63 @@
+# Türkçe VMWE Tanıma Projesi (NLP dersi)
+
+Türkçe cümlelerde fiil merkezli çok kelimeli yapıları (deyim = **VID**, hafif fiil yapısı = **LVC.full**) **cümle içi kullanım düzeyinde** tanıyan, açıklanabilir bir hibrit sistem. Ayrıntılı gerekçe ve yöntem: `NLP_Project_On_Rapor_v2.docx` / `.pdf` (güncel rapor). `NLP Project Ön Rapor.pdf` ve `Turkce_Bilesik_..._On_Raporu.docx` ilk taslaktır, düzenlenmez.
+
+## Görev ve veri
+- Görev: **tanıma (identification)**, keşif değil. Karar her cümledeki geçiş için verilir; tip düzeyi skorlar (PMI vb.) tek başına karar vermez.
+- Birincil veri: **PARSEME 1.3 Türkçe** (`.cupt` = CoNLL-U 10 sütun + 11. sütun VMWE etiketleri). Kaynak: LINDAT `hdl.handle.net/11372/LRT-5124`.
+
+  | Bölüm | Cümle | VMWE | VID | LVC.full |
+  |---|---|---|---|---|
+  | train | 16.730 | 5.824 | 3.140 | 2.679 |
+  | dev | 1.396 | 466 | 250 | 216 |
+  | test | 4.180 | 1.439 | 751 | 688 |
+
+  Türkçede **LVC.cause yok**; MVC yalnızca 5 örnek (yok sayılabilir). Lisans: CC BY-NC-SA 4.0 (1.3 için doğrulandı). LEMMA/UPOS/FEATS 1.3'te elle düzeltilmiş; HEAD/DEPREL büyük ölçüde UDPipe çıktısı (yalnızca bir kısmı düzeltilmiş).
+- Yardımcı: deyim sözlüğü (TDK yalnızca yerel kullanım, **depoya/dağıtıma konmaz**; Vikisözlük CC BY-SA), Türkçe Vikipedi örneklemi (arka plan sayımları), Eryiğit vd. 2022 deyim derlemi (gerçek/deyimsel ek testi).
+
+## Mimari kararlar (değiştirmeden önce kullanıcıya sor)
+1. Morfoloji: PARSEME'nin kendi LEMMA/UPOS/FEATS sütunları kullanılır. **Zemberek yok** (Java kurulu değil, gerek de yok). Etiketsiz metin **Stanza** (UD şeması) ile ayrıştırılır.
+2. Aday üretimi: **bağımlılık ağacı** (fiil + `obj`/`obl`/`nsubj`/`compound` bağımlıları) ∪ sözlük eşleme (lemma kümesi + kanonik hal eki). Kayan pencere kullanılmaz.
+3. Öznitelikler: eğitimde görülme, deyimleşme oranı, sözlükte bulunma, NPMI/LLR/T-skoru (fiil-bağımlı sayımlarından), morfolojik donukluk; örnek düzeyinde kanonik biçime uyum, ismin niteleyicisi, açık özne, deprel, mesafe.
+4. Karar: lojistik regresyon (+ HistGradientBoosting karşılaştırma). Kategori: hafif fiil listesi + eylemsi isim → LVC.full, aksi hâlde VID.
+5. Sistemler: **S0** Seen2Seen benzeri temel çizgi, **S1** hibrit sistem, **S2** BERTurk (isteğe bağlı, 5. hafta).
+
+## Deney disiplini
+- Ayar ve seçim yalnızca **dev** kümesinde. **test** yalnızca final değerlendirmede, her sistem için bir kez çalıştırılır.
+- Puanlama resmi PARSEME `evaluate.py` ile yapılır. MWE ve token düzeyinde P/R/F1 ile sürekli/süreksiz, görülmüş/görülmemiş, varyant ve kategori kırılımları raporlanır.
+- Referans (PARSEME 1.3 TR, genel MWE F1): Seen2Seen **65,07**, MTLB-STRUCT **70,72**.
+
+## Ortam ve donanım
+- Windows 11; proje içi `.venv` (Python 3.13); torch 2.6 + CUDA 12.4. Bağımlılıklar `requirements.txt`, paket `pip install -e .` ile kurulu.
+- RTX 4060 Laptop **8 GB VRAM**, **16 GB RAM**, C: diskinde **~78 GB boş alan**.
+  - Arka plan derlemi 20–30M token ile sınırlı tutulur ve akışla işlenir.
+  - Ham döküm diske yazılmaz; yalnızca sayımlar tutulur (SQLite, <5 GB).
+  - BERTurk eğitimi fp16, batch 16, max_len 128.
+
+## Dizin yapısı
+```
+configs/default.yaml   # yollar, aday ilişkileri, hafif fiiller, arka plan ayarları
+src/vmwe/              # cupt, normalize, tree, lexicon, candidates, association, predict, evaluate, systems/
+scripts/               # 01..08 numaralı adım betikleri (sırayla çalıştırılır)
+tests/                 # pytest; örnek .cupt fikstürü conftest.py içinde
+tools/parseme/         # resmî PARSEME 1.2 araçları (evaluate.py, tsvlib.py)
+data/raw/parseme13/TR/ # PARSEME 1.3 TR .cupt (git'e girmez)
+data/processed/        # aday/öznitelik tabloları, sayım veritabanı (git'e girmez)
+results/               # tahmin .cupt dosyaları ve skor raporları
+```
+
+## Komutlar
+```bash
+.venv/Scripts/python.exe -m pytest                    # testler
+.venv/Scripts/python.exe scripts/01_data_stats.py     # veri istatistikleri (Tablo 4 kontrolü)
+.venv/Scripts/python.exe scripts/02_run_s0.py         # S0, dev skoru -> results/s0/dev/score.txt
+.venv/Scripts/python.exe scripts/03_build_candidates.py  # aday kapsama -> results/candidates/coverage.md
+.venv/Scripts/python.exe scripts/07_final_test.py --system s0 --confirm-final  # YALNIZCA final
+```
+- `load_split(cfg, "test")` bilerek hata verir; test kümesini yalnızca `07_final_test.py` okur ve her sistem için `results/test/<sistem>.lock` yazar.
+- Eğitim adayları 5 katlı sözlükle üretilir (`kfold_lexicons`); aksi hâlde her eğitim pozitifi "görülmüş" görünür ve sınıflandırıcı görülmemiş ifadeleri öğrenemez.
+
+## Kurallar
+- Raporlar Türkçe; kod, tanımlayıcılar ve yorumlar İngilizce.
+- **Yalnızca doğrulanmış kaynaklara atıf yapılır; sayısal sonuç asla uydurulmaz.** İlk taslaktaki literatür tablosu bu yüzden yeniden yazıldı.
+- Raporlanan her skor, bir çalıştırma çıktısına (`results/`) dayanmalıdır.
