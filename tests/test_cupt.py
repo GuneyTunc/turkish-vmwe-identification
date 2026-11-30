@@ -1,6 +1,6 @@
 import pytest
 
-from vmwe.cupt import MWE, TestSplitLocked, encode_mwe_column, load_split, read_cupt, write_cupt
+from vmwe.cupt import MWE, SplitLockedError, encode_mwe_column, load_split, read_cupt, write_cupt
 
 
 def test_roundtrip_is_byte_identical(sample_path, sample, tmp_path):
@@ -31,5 +31,5 @@ def test_overlapping_codes():
 
 
 def test_test_split_is_locked(cfg):
-    with pytest.raises(TestSplitLocked):
+    with pytest.raises(SplitLockedError):
         load_split(cfg, "test")

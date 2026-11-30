@@ -24,7 +24,11 @@ EXPECTED = {
 
 def split_stats(sents, max_dist: int) -> tuple[dict, Counter, Counter, Counter]:
     cats, sizes, rels = Counter(), Counter(), Counter()
-    stats = {"sentences": len(sents), "tokens": sum(len(s.tokens) for s in sents),
+    words = sum(len(s.tokens) for s in sents)
+    ranges = sum(1 for s in sents for line in s.lines if line.split("	", 1)[0].count("-") == 1
+                 and not line.startswith("#"))
+    # The release's *-stats.md count multiword-token range lines ("6-7") as tokens too.
+    stats = {"sentences": len(sents), "tokens": words + ranges, "words": words, "ranges": ranges,
              "VMWE": 0, "discontinuous": 0, "tree_reachable": 0}
     for s in sents:
         adj = None
@@ -86,6 +90,8 @@ def main() -> None:
         st = observed[split]
         sizes, rels = details[split]
         lines += ["", f"## {split}", "",
+                  f"- Tokens: {st['tokens']} = {st['words']} syntactic words + "
+                  f"{st['ranges']} multiword-token range lines (release counting)",
                   f"- Discontinuous VMWEs: {st['discontinuous']} / {st['VMWE']} "
                   f"({st['discontinuous'] / st['VMWE']:.1%})",
                   f"- All components within tree distance {max_dist} of the verbal anchor: "

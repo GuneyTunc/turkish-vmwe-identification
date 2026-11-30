@@ -141,14 +141,14 @@ def write_cupt(path: str | Path, sentences: list[Sentence],
             f.write("\n\n")
 
 
-class TestSplitLocked(RuntimeError):
+class SplitLockedError(RuntimeError):
     """Raised when the test split is requested outside the final-evaluation script."""
 
 
 def load_split(cfg: dict, split: str, allow_test: bool = False) -> list[Sentence]:
     """Load train/dev (and test only when `allow_test` is passed by scripts/07_final_test.py)."""
     if split == "test" and not allow_test:
-        raise TestSplitLocked(
+        raise SplitLockedError(
             "The test split is reserved for scripts/07_final_test.py (run once per system).")
     path = Path(cfg["paths"]["parseme_dir"]) / f"{split}.cupt"
     return read_cupt(path)

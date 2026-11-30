@@ -11,8 +11,12 @@ paths:
   results_dir: results
 
 candidates:
-  # Dependency relations whose dependents may form a VMWE with the verb head.
-  deprels: [obj, obl, nsubj, compound, "compound:lvc", iobj]
+  # Relations of a dependent of the verb that may form a VMWE with it ("tavır aldı": obj).
+  deprels: [obj, obl, nsubj, compound, "compound:lvc", iobj, amod, advmod, "nmod:poss"]
+  # Relations by which the verb itself hangs off the non-verbal component. In the UDPipe trees of
+  # PARSEME TR the noun is often the head: "kabul et" (compound:lvc), "eğitim gör" (compound),
+  # "çektiği acılar" (acl).
+  head_deprels: [compound, "compound:lvc", acl]
   # UPOS tags allowed for the non-verbal component.
   dep_upos: [NOUN, PROPN, ADJ, ADV, PRON, NUM]
   # Lexicon matching searches the verb's subtree up to this depth.

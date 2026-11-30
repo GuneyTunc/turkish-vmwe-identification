@@ -1,0 +1,70 @@
+{
+  "train (5-fold lexicons)": {
+    "gold": 5824,
+    "covered": 5355,
+    "recall": 0.9194711538461539,
+    "n_candidates": 61251,
+    "by_length": {
+      "1": {
+        "gold": 5,
+        "covered": 0
+      },
+      "2": {
+        "gold": 5442,
+        "covered": 5203
+      },
+      "3": {
+        "gold": 343,
+        "covered": 151
+      },
+      "4": {
+        "gold": 31,
+        "covered": 1
+      },
+      "5": {
+        "gold": 3,
+        "covered": 0
+      }
+    },
+    "by_source": {
+      "dep_only": 52011,
+      "lex_only": 2931,
+      "both": 6309
+    },
+    "positives_by_source": {
+      "dep_only": 919,
+      "lex_only": 581,
+      "both": 3855
+    }
+  },
+  "dev": {
+    "gold": 466,
+    "covered": 428,
+    "recall": 0.9184549356223176,
+    "n_candidates": 5120,
+    "by_length": {
+      "2": {
+        "gold": 430,
+        "covered": 413
+      },
+      "3": {
+        "gold": 34,
+        "covered": 15
+      },
+      "4": {
+        "gold": 2,
+        "covered": 0
+      }
+    },
+    "by_source": {
+      "dep_only": 4308,
+      "lex_only": 277,
+      "both": 535
+    },
+    "positives_by_source": {
+      "dep_only": 61,
+      "lex_only": 41,
+      "both": 326
+    }
+  }
+}

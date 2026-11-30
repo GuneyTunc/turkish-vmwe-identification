@@ -17,3 +17,6 @@ models/
 
 # Office lock files
 ~$*
+
+# Predictions contain the full corpus text (CC BY-NC-SA); keep scores/reports only
+results/**/*.cupt

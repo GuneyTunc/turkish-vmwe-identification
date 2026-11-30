@@ -17,7 +17,7 @@ Türkçe cümlelerde fiil merkezli çok kelimeli yapıları (deyim = **VID**, ha
 
 ## Mimari kararlar (değiştirmeden önce kullanıcıya sor)
 1. Morfoloji: PARSEME'nin kendi LEMMA/UPOS/FEATS sütunları kullanılır. **Zemberek yok** (Java kurulu değil, gerek de yok). Etiketsiz metin **Stanza** (UD şeması) ile ayrıştırılır.
-2. Aday üretimi: **bağımlılık ağacı** (fiil + `obj`/`obl`/`nsubj`/`compound` bağımlıları) ∪ sözlük eşleme (lemma kümesi + kanonik hal eki). Kayan pencere kullanılmaz.
+2. Aday üretimi: **bağımlılık ağacı**, iki yönlü: fiilin bağımlıları (`configs/default.yaml` → `candidates.deprels`) ve fiilin kendisinin isme bağlandığı durumlar (`head_deprels`: `compound`, `compound:lvc`, `acl`; PARSEME TR ağaçlarında isim çoğu zaman baştır, örn. "kabul et") ∪ sözlük eşleme (lemma kümesi + kanonik hal eki). Kayan pencere kullanılmaz. Dev kapsaması %91,8; 3+ bileşenli VMWE'ler yalnızca sözlükle yakalanır.
 3. Öznitelikler: eğitimde görülme, deyimleşme oranı, sözlükte bulunma, NPMI/LLR/T-skoru (fiil-bağımlı sayımlarından), morfolojik donukluk; örnek düzeyinde kanonik biçime uyum, ismin niteleyicisi, açık özne, deprel, mesafe.
 4. Karar: lojistik regresyon (+ HistGradientBoosting karşılaştırma). Kategori: hafif fiil listesi + eylemsi isim → LVC.full, aksi hâlde VID.
 5. Sistemler: **S0** Seen2Seen benzeri temel çizgi, **S1** hibrit sistem, **S2** BERTurk (isteğe bağlı, 5. hafta).

@@ -27,8 +27,14 @@ def _deprel_ok(deprel: str, allowed: set[str]) -> bool:
 
 
 def dependency_candidates(sent: Sentence, sent_idx: int, cfg: dict) -> list[Candidate]:
-    """Pair every verb (and light-verb AUX) with its dependents in the allowed relations."""
-    allowed = set(cfg["candidates"]["deprels"])
+    """Pair every verb (and light-verb AUX) with directly linked non-verbal words, both ways.
+
+    Downward: a dependent of the verb in `deprels` ("tavır aldı", obj).
+    Upward: the verb's own head when the verb hangs off it via `head_deprels` ("kabul etti",
+    where the verb is compound:lvc of the noun).
+    """
+    child_rels = set(cfg["candidates"]["deprels"])
+    head_rels = set(cfg["candidates"]["head_deprels"])
     dep_upos = set(cfg["candidates"]["dep_upos"])
     light = set(cfg["light_verbs"])
     out = []
@@ -37,8 +43,12 @@ def dependency_candidates(sent: Sentence, sent_idx: int, cfg: dict) -> list[Cand
         if not is_verb:
             continue
         for c in sent.tokens:
-            if c.head == v.id and c.upos in dep_upos and _deprel_ok(c.deprel, allowed):
+            if c.head == v.id and c.upos in dep_upos and _deprel_ok(c.deprel, child_rels):
                 out.append(Candidate(sent_idx, tuple(sorted((c.id, v.id))), v.id, {"dep"}))
+        if v.head and _deprel_ok(v.deprel, head_rels):
+            h = sent.token(v.head)
+            if h.upos in dep_upos:
+                out.append(Candidate(sent_idx, tuple(sorted((h.id, v.id))), v.id, {"dep"}))
     return out
 
 
