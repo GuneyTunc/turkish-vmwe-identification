@@ -30,7 +30,7 @@ Türkçe cümlelerde fiil merkezli çok kelimeli yapıları (deyim = **VID**, ha
 ## Ortam ve donanım
 - Windows 11; proje içi `.venv` (Python 3.13); torch 2.6 + CUDA 12.4. Bağımlılıklar `requirements.txt`, paket `pip install -e .` ile kurulu.
 - RTX 4060 Laptop **8 GB VRAM**, **16 GB RAM**, C: diskinde **~78 GB boş alan**.
-  - Arka plan derlemi 20–30M token ile sınırlı tutulur ve akışla işlenir.
+  - Arka plan derlemi 20M kelime (Vikipedi TR, Stanza IMST modeli); tek süreç ~1.065 kelime/sn, yani ~5,2 saat. **Paralel süreç çalıştırmayın**: iki süreç birbirini yavaşlatıyor (toplam ~450 kelime/sn). Stanza modelleri `data/raw/stanza_resources/` (308 MB).
   - Ham döküm diske yazılmaz; yalnızca sayımlar tutulur (SQLite, <5 GB).
   - BERTurk eğitimi fp16, batch 16, max_len 128.
 
@@ -52,6 +52,8 @@ results/               # tahmin .cupt dosyaları ve skor raporları
 .venv/Scripts/python.exe scripts/01_data_stats.py     # veri istatistikleri (Tablo 4 kontrolü)
 .venv/Scripts/python.exe scripts/02_run_s0.py         # S0, dev skoru -> results/s0/dev/score.txt
 .venv/Scripts/python.exe scripts/03_build_candidates.py  # aday kapsama -> results/candidates/coverage.md
+.venv/Scripts/python.exe -u scripts/04_build_background.py > data/processed/background.log 2>&1  # ~5 saat, kaldığı yerden devam eder
+.venv/Scripts/python.exe scripts/04_build_background.py --report   # -> results/background/report.md
 .venv/Scripts/python.exe scripts/07_final_test.py --system s0 --confirm-final  # YALNIZCA final
 ```
 - `load_split(cfg, "test")` bilerek hata verir; test kümesini yalnızca `07_final_test.py` okur ve her sistem için `results/test/<sistem>.lock` yazar.

@@ -7,6 +7,7 @@ paths:
   lexicon_dir: data/raw/lexicons
   processed_dir: data/processed
   background_db: data/processed/background.sqlite
+  stanza_dir: data/raw/stanza_resources
   models_dir: models
   results_dir: results
 
@@ -27,5 +28,7 @@ light_verbs: [et, ol, yap, ver, al, çek, at, kıl]
 background:
   dataset: wikimedia/wikipedia
   config: 20231101.tr
-  max_tokens: 25000000
-  stanza_batch_size: 64
+  # ~1,065 words/s single-process on RTX 4060 (two processes contend: ~450 words/s total),
+  # so 20M words is ~5.2 h. The run is resumable.
+  max_tokens: 20000000
+  stanza_batch_size: 256
