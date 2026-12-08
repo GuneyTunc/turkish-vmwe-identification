@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=1078/1594=0.6763 R=1078/1439=0.7491 F=0.7108
+* Tok-based: P=2213/3244=0.6822 R=2213/2964=0.7466 F=0.7130
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=688/1439=48% pred=788/1594=49%
+* LVC.full: MWE-based: P=534/788=0.6777 R=534/688=0.7762 F=0.7236
+* LVC.full: Tok-based: P=1081/1594=0.6782 R=1081/1388=0.7788 F=0.7250
+* MVC: MWE-proportion: gold=0/1439=0% pred=2/1594=0%
+* MVC: MWE-based: P=0/2=0.0000 R=0/0=0.0000 F=0.0000
+* MVC: Tok-based: P=0/4=0.0000 R=0/0=0.0000 F=0.0000
+* VID: MWE-proportion: gold=751/1439=52% pred=804/1594=50%
+* VID: MWE-based: P=516/804=0.6418 R=516/751=0.6871 F=0.6637
+* VID: Tok-based: P=1074/1646=0.6525 R=1074/1576=0.6815 F=0.6667
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1375/1439=96% pred=1581/1594=99%
+* Continuous: MWE-based: P=1072/1581=0.6781 R=1072/1375=0.7796 F=0.7253
+* Discontinuous: MWE-proportion: gold=64/1439=4% pred=13/1594=1%
+* Discontinuous: MWE-based: P=6/13=0.4615 R=6/64=0.0938 F=0.1558
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1438/1439=100% pred=1594/1594=100%
+* Multi-token: MWE-based: P=1078/1594=0.6763 R=1078/1438=0.7497 F=0.7111
+* Single-token: MWE-proportion: gold=1/1439=0% pred=0/1594=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/1=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=1150/1439=80% pred=1520/1594=95%
+* Seen-in-train: MWE-based: P=1036/1520=0.6816 R=1036/1150=0.9009 F=0.7760
+* Unseen-in-train: MWE-proportion: gold=289/1439=20% pred=74/1594=5%
+* Unseen-in-train: MWE-based: P=42/74=0.5676 R=42/289=0.1453 F=0.2314
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=709/1150=62% pred=972/1520=64%
+* Variant-of-train: MWE-based: P=619/972=0.6368 R=619/709=0.8731 F=0.7365
+* Identical-to-train: MWE-proportion: gold=441/1150=38% pred=548/1520=36%
+* Identical-to-train: MWE-based: P=417/548=0.7609 R=417/441=0.9456 F=0.8433
+

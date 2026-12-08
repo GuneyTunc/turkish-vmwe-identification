@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import re
 from pathlib import Path
 
 from vmwe import load_config
@@ -52,12 +53,70 @@ def get_predictor(system: str):
     raise SystemExit(f"System {system} is not implemented yet; the test split was not read.")
 
 
+def analyze_saved() -> None:
+    """Post-hoc statistics on the saved test predictions; runs no system and changes none.
+
+    Paired bootstrap over sentences, and a rescoring with "unseen" defined against train+dev
+    (the PARSEME 1.2 shared task convention). Output: results/test/analysis.md.
+    """
+    from itertools import combinations
+
+    import numpy as np
+
+    from vmwe.bootstrap import bootstrap_f1, f1, sentence_counts
+    from vmwe.cupt import read_cupt
+
+    cfg = load_config()
+    results = Path(cfg["paths"]["results_dir"]) / "test"
+    names = {"S0": "s0", "S1-LR": "s1", "S1-HGB": "s1-hgb"}
+    missing = [d for d in names.values() if not (results / d / "pred.cupt").exists()]
+    if missing:
+        raise SystemExit(f"No saved predictions for {missing}. Test was not read.")
+    test = load_split(cfg, "test", allow_test=True)
+    counts = {n: sentence_counts(test, read_cupt(results / d / "pred.cupt")) for n, d in names.items()}
+    boot = bootstrap_f1(counts)
+
+    lines = ["# Post-hoc analysis of the saved test predictions", "",
+             "## Sentence bootstrap of MWE F1 (10,000 resamples, 95% percentile interval)", "",
+             "| System | F1 | 95% interval |", "|---|---|---|"]
+    for n in names:
+        lo, hi = np.percentile(boot[n], [2.5, 97.5]) * 100
+        lines.append(f"| {n} | {100 * f1(counts[n].sum(0)):.2f} | {lo:.2f} – {hi:.2f} |")
+    lines += ["", "| Difference (paired) | Mean | 95% interval | Share of resamples <= 0 |", "|---|---|---|---|"]
+    for a, b in combinations(names, 2):
+        diff = (boot[b] - boot[a]) * 100
+        lo, hi = np.percentile(diff, [2.5, 97.5])
+        lines.append(f"| {b} − {a} | {diff.mean():.2f} | {lo:.2f} – {hi:.2f} | {np.mean(diff <= 0):.4f} |")
+
+    data_dir = Path(cfg["paths"]["parseme_dir"])
+    train_dev = Path(cfg["paths"]["processed_dir"]).resolve() / "train_dev.cupt"
+    write_cupt(train_dev, load_split(cfg, "train") + load_split(cfg, "dev"))
+    lines += ["", "## Unseen defined against train+dev", "",
+              "| System | Unseen gold | Unseen P | Unseen R | Unseen F1 | Seen F1 |", "|---|---|---|---|---|---|"]
+    for n, d in names.items():
+        report = run_official(cfg, (data_dir / "test.cupt").resolve(), (results / d / "pred.cupt").resolve(),
+                              results / d / "train_dev", train_dev)
+        u = re.search(r"Unseen-in-train: MWE-based: P=\S+?=([\d.]+) R=\d+/(\d+)=([\d.]+) F=([\d.]+)", report)
+        seen = re.search(r"\* Seen-in-train: MWE-based: .*F=([\d.]+)", report)
+        lines.append(f"| {n} | {u[2]} | {100 * float(u[1]):.2f} | {100 * float(u[3]):.2f} | "
+                     f"{100 * float(u[4]):.2f} | {100 * float(seen[1]):.2f} |")
+    (results / "analysis.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--system", choices=SYSTEMS, required=True)
+    ap.add_argument("--system", choices=SYSTEMS)
+    ap.add_argument("--analyze-saved", action="store_true",
+                    help="Statistics on already saved test predictions; runs no system.")
     ap.add_argument("--confirm-final", action="store_true",
                     help="Required: confirms this is the single final test run for the system.")
     args = ap.parse_args()
+    if args.analyze_saved:
+        analyze_saved()
+        return
+    if not args.system:
+        ap.error("--system is required")
     if not args.confirm_final:
         raise SystemExit("Refusing to touch the test split without --confirm-final.")
 

@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=1061/2044=0.5191 R=1061/1439=0.7373 F=0.6092
+* Tok-based: P=2269/4156=0.5460 R=2269/2964=0.7655 F=0.6374
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=688/1439=48% pred=1072/2044=52%
+* LVC.full: MWE-based: P=523/1072=0.4879 R=523/688=0.7602 F=0.5943
+* LVC.full: Tok-based: P=1114/2164=0.5148 R=1114/1388=0.8026 F=0.6273
+* MVC: MWE-proportion: gold=0/1439=0% pred=3/2044=0%
+* MVC: MWE-based: P=0/3=0.0000 R=0/0=0.0000 F=0.0000
+* MVC: Tok-based: P=0/6=0.0000 R=0/0=0.0000 F=0.0000
+* VID: MWE-proportion: gold=751/1439=52% pred=969/2044=47%
+* VID: MWE-based: P=518/969=0.5346 R=518/751=0.6897 F=0.6023
+* VID: Tok-based: P=1104/1986=0.5559 R=1104/1576=0.7005 F=0.6199
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1375/1439=96% pred=1615/2044=79%
+* Continuous: MWE-based: P=1021/1615=0.6322 R=1021/1375=0.7425 F=0.6829
+* Discontinuous: MWE-proportion: gold=64/1439=4% pred=429/2044=21%
+* Discontinuous: MWE-based: P=40/429=0.0932 R=40/64=0.6250 F=0.1623
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1438/1439=100% pred=2042/2044=100%
+* Multi-token: MWE-based: P=1061/2042=0.5196 R=1061/1438=0.7378 F=0.6098
+* Single-token: MWE-proportion: gold=1/1439=0% pred=2/2044=0%
+* Single-token: MWE-based: P=0/2=0.0000 R=0/1=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=1150/1439=80% pred=2027/2044=99%
+* Seen-in-train: MWE-based: P=1056/2027=0.5210 R=1056/1150=0.9183 F=0.6648
+* Unseen-in-train: MWE-proportion: gold=289/1439=20% pred=17/2044=1%
+* Unseen-in-train: MWE-based: P=5/17=0.2941 R=5/289=0.0173 F=0.0327
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=709/1150=62% pred=1472/2027=73%
+* Variant-of-train: MWE-based: P=642/1472=0.4361 R=642/709=0.9055 F=0.5887
+* Identical-to-train: MWE-proportion: gold=441/1150=38% pred=555/2027=27%
+* Identical-to-train: MWE-based: P=414/555=0.7459 R=414/441=0.9388 F=0.8313
+
