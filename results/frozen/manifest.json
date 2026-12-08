@@ -1,0 +1,23 @@
+{
+  "python": "3.13.14",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pyarrow": "26.0.1",
+    "stanza": "1.15.1",
+    "torch": "2.6.0+cu124"
+  },
+  "sha256": {
+    "model_lr": "13d7ee147285953631abcff05c416bad48c7b2831be7d81909a6fb3bdc24e0e7",
+    "model_hgb": "a6d73c596dde8d5f09b3e6962720f0206136063c95c11d268f0bc25f359d053c",
+    "dictionary_titles": "6a22af77b7eef300afb64912e2f83e9a1c1ce561cff98ec84c485c6d20abef85",
+    "dictionary_entries": "a1500ee22324075b25a39c83ab91549c9cb74f9af82c0adf637239d03b5ece3d",
+    "background_db": "f28d2dbe183d2f0587640391fdf705e65e2d1ff27294af00f316eb95bc5fb78b",
+    "train": "66dad4d140c45506f7458c70dd6730844f900e512f37ef9bc8b68bc0a9ab6069",
+    "dev": "1d84343c7ba2ea702d495aea8ef3b1d27d975a7b1f0b33556d3878a92a901cb3",
+    "config": "8f6a289eca4dddaac9dd3764c8351e396c0952dd936aaa8c4825a15010aac4b4",
+    "evaluator": "4342df6896dfbd7048e3b342cbdc828176705fc53d5a77ecb8509a775a28522f"
+  }
+}
