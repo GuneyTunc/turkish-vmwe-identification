@@ -31,6 +31,7 @@ def get_predictor(system: str):
         import joblib
 
         from vmwe.background import BackgroundStats
+        from vmwe.dictionary import build_s1_lexicon, dictionary_path
         from vmwe.systems import s1_hybrid
 
         kind = "lr" if system == "s1" else "hgb"
@@ -38,10 +39,13 @@ def get_predictor(system: str):
         model_path = Path(cfg["paths"]["models_dir"]) / f"s1_{kind}.joblib"
         if not model_path.exists():
             raise SystemExit(f"{model_path} missing; run scripts/06_train_s1.py first. Test was not read.")
+        for needed in (dictionary_path(cfg), Path(cfg["paths"]["background_db"])):
+            if not needed.exists():
+                raise SystemExit(f"{needed} missing. Test was not read.")
         bundle = joblib.load(model_path)
 
         def run(cfg, train, test):
-            lexicon = build_train_lexicon(train, cfg["candidates"]["lexicon_max_depth"])
+            lexicon = build_s1_lexicon(cfg, train)
             bg = BackgroundStats(Path(cfg["paths"]["background_db"]))
             return s1_hybrid.predict_sentences(test, cfg, lexicon, bg, bundle)
         return run

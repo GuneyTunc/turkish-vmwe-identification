@@ -22,10 +22,10 @@ from ..features import CATEGORICAL, NUMERIC, build_rows
 from ..predict import resolve
 
 
-def make_model(kind: str, seed: int) -> Pipeline:
+def make_model(kind: str, seed: int, numeric: list[str] = NUMERIC) -> Pipeline:
     onehot = OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=20,
                            sparse_output=False)
-    pre = ColumnTransformer([("num", StandardScaler(), NUMERIC), ("cat", onehot, CATEGORICAL)])
+    pre = ColumnTransformer([("num", StandardScaler(), numeric), ("cat", onehot, CATEGORICAL)])
     if kind == "lr":
         clf = LogisticRegression(class_weight="balanced", max_iter=5000, C=1.0)
     elif kind == "hgb":

@@ -21,7 +21,7 @@ VERBAL_NOUN_ENDINGS = ("ma", "me", "ış", "iş", "uş", "üş", "ım", "im", "u
 
 NUMERIC = [
     "n_tokens", "gap", "discontinuous", "src_dep", "src_lex",
-    "seen", "log_n_gold", "idiomaticity", "seen_lvc_share", "canon_match",
+    "seen", "in_dict", "log_n_gold", "idiomaticity", "seen_lvc_share", "canon_match",
     "anchor_light", "anchor_aux", "anchor_log_prior", "anchor_idiom",
     "comp_log_prior", "comp_idiom", "comp_lvc_share",
     "bg_log_count", "bg_npmi", "bg_log_llr", "bg_t", "bg_fix_entropy", "bg_fix_top",
@@ -139,6 +139,7 @@ def candidate_features(sent: Sentence, cand: Candidate, lexicon: Lexicon, priors
         "idiomaticity": entry.idiomaticity if seen else 0.0,
         "seen_lvc_share": (entry.categories.get("LVC.full", 0) / entry.n_gold) if seen else 0.0,
         "canon_match": canon,
+        "in_dict": float(entry is not None and entry.in_dict),
         "anchor_light": float(v_lemma in light_verbs),
         "anchor_aux": float(anchor.upos == "AUX"),
         "anchor_log_prior": anchor_prior,

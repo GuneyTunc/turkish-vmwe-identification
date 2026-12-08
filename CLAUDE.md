@@ -54,10 +54,14 @@ results/               # tahmin .cupt dosyaları ve skor raporları
 .venv/Scripts/python.exe scripts/03_build_candidates.py  # aday kapsama -> results/candidates/coverage.md
 .venv/Scripts/python.exe -u scripts/04_build_background.py > data/processed/background.log 2>&1  # ~5 saat, kaldığı yerden devam eder
 .venv/Scripts/python.exe scripts/04_build_background.py --report   # -> results/background/report.md
+.venv/Scripts/python.exe scripts/09_build_dictionary.py  # Vikisözlük deyimleri -> data/raw/lexicons/ (05'ten ÖNCE)
 .venv/Scripts/python.exe scripts/05_build_features.py   # öznitelik tabloları (~40 sn) -> data/processed/features_*.parquet
 .venv/Scripts/python.exe scripts/06_train_s1.py         # S1 LR + HGB, eşik dev'de -> models/, results/s1/dev/summary.md
 .venv/Scripts/python.exe scripts/07_final_test.py --system s0 --confirm-final  # YALNIZCA final (s0 | s1 | s1-hgb)
+.venv/Scripts/python.exe scripts/08_error_analysis.py   # dev hata analizi -> results/s1/dev/error_analysis.md
+.venv/Scripts/python.exe scripts/10_experiments.py      # dev: sözlük × eşik deneyleri -> results/experiments/
 ```
+- Dondurulan S1 yapılandırması (2026-12-08): eğitim sözlüğü + Vikisözlük "Türkçe deyimler" (`in_dict` özniteliği), model başına tek eşik. S0 yalnızca eğitim sözlüğünü kullanır. Görülmüş/görülmemiş için ayrı eşik denendi, benimsenmedi (`results/experiments/summary.md`).
 - Kategori kuralı (`categorize.py`): görülmüş tip → eğitimdeki çoğunluk kategorisi; görülmemişte hafif fiil + (eğitimde LVC ismi ya da eğitimde hiç görülmemiş isim) → LVC.full, aksi hâlde VID.
 - `load_split(cfg, "test")` bilerek hata verir; test kümesini yalnızca `07_final_test.py` okur ve her sistem için `results/test/<sistem>.lock` yazar.
 - Eğitim adayları 5 katlı sözlükle üretilir (`kfold_lexicons`); aksi hâlde her eğitim pozitifi "görülmüş" görünür ve sınıflandırıcı görülmemiş ifadeleri öğrenemez.
