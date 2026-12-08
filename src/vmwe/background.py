@@ -117,6 +117,7 @@ class BackgroundStats:
         self.total = cur.execute("SELECT COALESCE(SUM(c), 0) FROM pair_counts").fetchone()[0]
         self.verb_marg = dict(cur.execute("SELECT verb, SUM(c) FROM pair_counts GROUP BY verb"))
         self.dep_marg = dict(cur.execute("SELECT dep, SUM(c) FROM pair_counts GROUP BY dep"))
+        self._sig_cache: dict[tuple[str, str], Counter] = {}
 
     def pair(self, verb: str, dep: str) -> int:
         row = self.conn.execute("SELECT c FROM pair_counts WHERE verb = ? AND dep = ?",
@@ -124,15 +125,18 @@ class BackgroundStats:
         return row[0] if row else 0
 
     def signatures(self, verb: str, dep: str) -> Counter:
-        return Counter(dict(self.conn.execute(
-            "SELECT sig, c FROM pair_morph_counts WHERE verb = ? AND dep = ?", (verb, dep))))
+        key = (verb, dep)
+        if key not in self._sig_cache:
+            self._sig_cache[key] = Counter(dict(self.conn.execute(
+                "SELECT sig, c FROM pair_morph_counts WHERE verb = ? AND dep = ?", key)))
+        return self._sig_cache[key]
 
     def features(self, verb: str, dep: str) -> dict[str, float]:
         """NPMI, LLR, t-score and fixedness for the pair (neutral values when unseen)."""
-        pair = self.pair(verb, dep)
+        sigs = self.signatures(verb, dep)
+        pair = sum(sigs.values())  # equals pair_counts.c: every event adds one signature
         left = self.verb_marg.get(verb, 0)
         right = self.dep_marg.get(dep, 0)
-        sigs = self.signatures(verb, dep)
         fix_entropy, fix_top = fixedness(sigs.values())
         if pair == 0 or self.total == 0:
             return {"bg_count": 0, "npmi": -1.0, "llr": 0.0, "t_score": 0.0,

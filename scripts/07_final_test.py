@@ -15,7 +15,7 @@ from vmwe.cupt import load_split, write_cupt
 from vmwe.evaluate import run_official
 from vmwe.lexicon import build_train_lexicon
 
-SYSTEMS = ("s0", "s1", "s2")
+SYSTEMS = ("s0", "s1", "s1-hgb", "s2")
 
 
 def get_predictor(system: str):
@@ -26,6 +26,24 @@ def get_predictor(system: str):
         def run(cfg, train, test):
             lexicon = build_train_lexicon(train, cfg["candidates"]["lexicon_max_depth"])
             return s0_seen2seen.predict(test, lexicon)
+        return run
+    if system in ("s1", "s1-hgb"):
+        import joblib
+
+        from vmwe.background import BackgroundStats
+        from vmwe.systems import s1_hybrid
+
+        kind = "lr" if system == "s1" else "hgb"
+        cfg = load_config()
+        model_path = Path(cfg["paths"]["models_dir"]) / f"s1_{kind}.joblib"
+        if not model_path.exists():
+            raise SystemExit(f"{model_path} missing; run scripts/06_train_s1.py first. Test was not read.")
+        bundle = joblib.load(model_path)
+
+        def run(cfg, train, test):
+            lexicon = build_train_lexicon(train, cfg["candidates"]["lexicon_max_depth"])
+            bg = BackgroundStats(Path(cfg["paths"]["background_db"]))
+            return s1_hybrid.predict_sentences(test, cfg, lexicon, bg, bundle)
         return run
     raise SystemExit(f"System {system} is not implemented yet; the test split was not read.")
 
