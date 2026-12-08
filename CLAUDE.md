@@ -66,6 +66,8 @@ results/               # tahmin .cupt dosyaları ve skor raporları
 - **Dondurulmuş sistem** (git etiketi `s1-frozen`): `scripts/11_freeze_manifest.py --verify` ile denetlenir; modellerin yedeği `models/frozen/`, paket sürümleri `requirements-lock.txt`. `05`/`06` yeniden çalıştırılırsa modellerin üzerine yazılır; S2 ve yeni S1 denemeleri ayrı dosya/klasör adlarıyla yapılır.
 - Dondurma sonrası ölçümler: `07_final_test.py --analyze-saved` (bootstrap; train+dev'e göre görülmemiş), `12_parsed_input.py` (dev, Stanza girdisi), `13_literal_idiomatic.py` (gerçek/mecaz; `data/raw/turkish_idioms/`, github.com/coltekin/turkish-idioms, CC BY 4.0).
 - PARSEME 1.2'den beri "görülmemiş" train+dev'e göre tanımlıdır; yayınlarla karşılaştırırken `results/test/analysis.md` değerleri kullanılır.
+- **Görülmemiş ölçüm düzeni** (`src/vmwe/cv.py`): train üzerinde 5 katlı, resmî değerlendirici; S0/S1 için `scripts/14_unseen_cv.py` (~10 dk), sonuçlar `results/cv/`. S2 ve yeni S1 denemelerinde kararlar bu düzen + dev ile verilir, test ile değil.
+- **S2 (BERTurk)**: `scripts/15_s2_berturk.py --stage dev|cv`; Colab paketi `scripts/16_make_colab_bundle.py` -> `colab/` (zip git'e girmez, test içermez). Kod değişirse paket yeniden üretilir. `requirements-s2.txt`.
 - Kategori kuralı (`categorize.py`): görülmüş tip → eğitimdeki çoğunluk kategorisi; görülmemişte hafif fiil + (eğitimde LVC ismi ya da eğitimde hiç görülmemiş isim) → LVC.full, aksi hâlde VID.
 - `load_split(cfg, "test")` bilerek hata verir; test kümesini yalnızca `07_final_test.py` okur ve her sistem için `results/test/<sistem>.lock` yazar.
 - Eğitim adayları 5 katlı sözlükle üretilir (`kfold_lexicons`); aksi hâlde her eğitim pozitifi "görülmüş" görünür ve sınıflandırıcı görülmemiş ifadeleri öğrenemez.

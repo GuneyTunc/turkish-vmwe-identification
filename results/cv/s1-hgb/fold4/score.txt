@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=900/1265=0.7115 R=900/1211=0.7432 F=0.7270
+* Tok-based: P=1869/2572=0.7267 R=1869/2507=0.7455 F=0.7360
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=542/1211=45% pred=608/1265=48%
+* LVC.full: MWE-based: P=406/608=0.6678 R=406/542=0.7491 F=0.7061
+* LVC.full: Tok-based: P=839/1229=0.6827 R=839/1105=0.7593 F=0.7189
+* MVC: MWE-proportion: gold=0/1211=0% pred=1/1265=0%
+* MVC: MWE-based: P=0/1=0.0000 R=0/0=0.0000 F=0.0000
+* MVC: Tok-based: P=0/2=0.0000 R=0/0=0.0000 F=0.0000
+* VID: MWE-proportion: gold=669/1211=55% pred=656/1265=52%
+* VID: MWE-based: P=460/656=0.7012 R=460/669=0.6876 F=0.6943
+* VID: Tok-based: P=954/1341=0.7114 R=954/1402=0.6805 F=0.6956
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1154/1211=95% pred=1251/1265=99%
+* Continuous: MWE-based: P=891/1251=0.7122 R=891/1154=0.7721 F=0.7410
+* Discontinuous: MWE-proportion: gold=57/1211=5% pred=14/1265=1%
+* Discontinuous: MWE-based: P=9/14=0.6429 R=9/57=0.1579 F=0.2535
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1208/1211=100% pred=1265/1265=100%
+* Multi-token: MWE-based: P=900/1265=0.7115 R=900/1208=0.7450 F=0.7279
+* Single-token: MWE-proportion: gold=3/1211=0% pred=0/1265=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/3=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=915/1211=76% pred=1193/1265=94%
+* Seen-in-train: MWE-based: P=850/1193=0.7125 R=850/915=0.9290 F=0.8065
+* Unseen-in-train: MWE-proportion: gold=296/1211=24% pred=72/1265=6%
+* Unseen-in-train: MWE-based: P=50/72=0.6944 R=50/296=0.1689 F=0.2717
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=598/915=65% pred=795/1193=67%
+* Variant-of-train: MWE-based: P=540/795=0.6792 R=540/598=0.9030 F=0.7753
+* Identical-to-train: MWE-proportion: gold=317/915=35% pred=398/1193=33%
+* Identical-to-train: MWE-based: P=310/398=0.7789 R=310/317=0.9779 F=0.8671
+

@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=859/1208=0.7111 R=859/1156=0.7431 F=0.7267
+* Tok-based: P=1760/2450=0.7184 R=1760/2380=0.7395 F=0.7288
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=563/1156=49% pred=589/1208=49%
+* LVC.full: MWE-based: P=430/589=0.7301 R=430/563=0.7638 F=0.7465
+* LVC.full: Tok-based: P=869/1187=0.7321 R=869/1136=0.7650 F=0.7482
+* MVC: MWE-proportion: gold=0/1156=0% pred=1/1208=0%
+* MVC: MWE-based: P=0/1=0.0000 R=0/0=0.0000 F=0.0000
+* MVC: Tok-based: P=0/2=0.0000 R=0/0=0.0000 F=0.0000
+* VID: MWE-proportion: gold=593/1156=51% pred=618/1208=51%
+* VID: MWE-based: P=402/618=0.6505 R=402/593=0.6779 F=0.6639
+* VID: Tok-based: P=835/1261=0.6622 R=835/1244=0.6712 F=0.6667
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1118/1156=97% pred=1202/1208=100%
+* Continuous: MWE-based: P=855/1202=0.7113 R=855/1118=0.7648 F=0.7371
+* Discontinuous: MWE-proportion: gold=38/1156=3% pred=6/1208=0%
+* Discontinuous: MWE-based: P=4/6=0.6667 R=4/38=0.1053 F=0.1818
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1156/1156=100% pred=1208/1208=100%
+* Multi-token: MWE-based: P=859/1208=0.7111 R=859/1156=0.7431 F=0.7267
+* Single-token: MWE-proportion: gold=0/1156=0% pred=0/1208=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/0=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=901/1156=78% pred=1140/1208=94%
+* Seen-in-train: MWE-based: P=827/1140=0.7254 R=827/901=0.9179 F=0.8104
+* Unseen-in-train: MWE-proportion: gold=255/1156=22% pred=68/1208=6%
+* Unseen-in-train: MWE-based: P=32/68=0.4706 R=32/255=0.1255 F=0.1981
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=580/901=64% pred=762/1140=67%
+* Variant-of-train: MWE-based: P=522/762=0.6850 R=522/580=0.9000 F=0.7779
+* Identical-to-train: MWE-proportion: gold=321/901=36% pred=378/1140=33%
+* Identical-to-train: MWE-based: P=305/378=0.8069 R=305/321=0.9502 F=0.8727
+

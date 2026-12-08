@@ -1,0 +1,2 @@
+# Extra dependency for S2 (BERTurk); used on Colab, not needed by S0/S1.
+transformers>=4.46,<5

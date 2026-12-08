@@ -20,3 +20,6 @@ models/
 
 # Predictions contain the full corpus text (CC BY-NC-SA); keep scores/reports only
 results/**/*.cupt
+
+# Colab bundle contains the corpus (CC BY-NC-SA)
+colab/*.zip

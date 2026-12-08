@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=860/1545=0.5566 R=860/1156=0.7439 F=0.6368
+* Tok-based: P=1826/3128=0.5838 R=1826/2380=0.7672 F=0.6630
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=563/1156=49% pred=796/1545=52%
+* LVC.full: MWE-based: P=425/796=0.5339 R=425/563=0.7549 F=0.6255
+* LVC.full: Tok-based: P=895/1601=0.5590 R=895/1136=0.7879 F=0.6540
+* MVC: MWE-proportion: gold=0/1156=0% pred=3/1545=0%
+* MVC: MWE-based: P=0/3=0.0000 R=0/0=0.0000 F=0.0000
+* MVC: Tok-based: P=0/6=0.0000 R=0/0=0.0000 F=0.0000
+* VID: MWE-proportion: gold=593/1156=51% pred=746/1545=48%
+* VID: MWE-based: P=411/746=0.5509 R=411/593=0.6931 F=0.6139
+* VID: Tok-based: P=875/1521=0.5753 R=875/1244=0.7034 F=0.6329
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1118/1156=97% pred=1265/1545=82%
+* Continuous: MWE-based: P=845/1265=0.6680 R=845/1118=0.7558 F=0.7092
+* Discontinuous: MWE-proportion: gold=38/1156=3% pred=280/1545=18%
+* Discontinuous: MWE-based: P=15/280=0.0536 R=15/38=0.3947 F=0.0943
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1156/1156=100% pred=1544/1545=100%
+* Multi-token: MWE-based: P=860/1544=0.5570 R=860/1156=0.7439 F=0.6370
+* Single-token: MWE-proportion: gold=0/1156=0% pred=1/1545=0%
+* Single-token: MWE-based: P=0/1=0.0000 R=0/0=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=901/1156=78% pred=1531/1545=99%
+* Seen-in-train: MWE-based: P=856/1531=0.5591 R=856/901=0.9501 F=0.7039
+* Unseen-in-train: MWE-proportion: gold=255/1156=22% pred=14/1545=1%
+* Unseen-in-train: MWE-based: P=4/14=0.2857 R=4/255=0.0157 F=0.0297
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=580/901=64% pred=1140/1531=74%
+* Variant-of-train: MWE-based: P=544/1140=0.4772 R=544/580=0.9379 F=0.6326
+* Identical-to-train: MWE-proportion: gold=321/901=36% pred=391/1531=26%
+* Identical-to-train: MWE-based: P=312/391=0.7980 R=312/321=0.9720 F=0.8764
+
