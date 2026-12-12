@@ -69,21 +69,37 @@ def _batches(sentences: list[Sentence], tokenizer, order: list[int], batch_size:
         yield index, enc, firsts, labels
 
 
-def predict(model, tokenizer, sentences: list[Sentence], device: str, batch_size: int = 32) -> list[list[MWE]]:
+def token_probs(model, tokenizer, sentences: list[Sentence], device: str, batch_size: int = 32):
+    """Per sentence, an (n_tokens, len(TAGS)) float32 array of tag probabilities.
+
+    Words cut off by the 512-subword limit get probability 1 for O.
+    """
+    import numpy as np
     import torch
 
     model.eval()
-    out: list[list[MWE]] = [[] for _ in sentences]
+    out = []
+    for sent in sentences:
+        probs = np.zeros((len(sent.tokens), len(TAGS)), dtype=np.float32)
+        probs[:, TAG_ID["O"]] = 1.0
+        out.append(probs)
     order = list(range(len(sentences)))
     with torch.no_grad():
         for index, enc, firsts, _ in _batches(sentences, tokenizer, order, batch_size, 512, False):
-            ids = model(**enc.to(device)).logits.argmax(-1).cpu().tolist()
+            soft = model(**enc.to(device)).logits.float().softmax(-1).cpu().numpy()
             for row, i in enumerate(index):
-                tags = ["O"] * len(sentences[i].tokens)
                 for pos, word in firsts[row]:
-                    tags[word] = TAGS[ids[row][pos]]
-                out[i] = decode_tags(tags)
+                    out[i][word] = soft[row, pos]
     return out
+
+
+def decode_probs(probs) -> list[MWE]:
+    """MWEs of the most probable tag sequence."""
+    return decode_tags([TAGS[int(j)] for j in probs.argmax(-1)])
+
+
+def predict(model, tokenizer, sentences: list[Sentence], device: str, batch_size: int = 32) -> list[list[MWE]]:
+    return [decode_probs(p) for p in token_probs(model, tokenizer, sentences, device, batch_size)]
 
 
 def train_model(sentences: list[Sentence], epochs: int, seed: int, batch_size: int = 16,
