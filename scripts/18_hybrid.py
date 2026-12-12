@@ -162,9 +162,32 @@ def summary(cfg) -> str:
     return "\n".join(lines) + "\n"
 
 
+def cv_bootstrap(cfg, train) -> str:
+    """Paired sentence bootstrap of overall MWE F1 on the pooled fold predictions."""
+    from vmwe.bootstrap import bootstrap_f1, f1, sentence_counts
+    from vmwe.cupt import read_cupt
+
+    res = Path(cfg["paths"]["results_dir"]) / "cv"
+    names = {"S1-HGB": "s1-hgb", "S2": "s2"} | {f"{v}-{k}": f"s1h-{v}-{k}{TAG}" for v, k in SYSTEMS}
+    gold = [s for f in range(K) for s in split(train, f)[1]]
+    counts = {n: sentence_counts(gold, [s for f in range(K) for s in read_cupt(res / d / f"fold{f}" / "pred.cupt")])
+              for n, d in names.items()}
+    boot = bootstrap_f1(counts)
+    pairs = [(f"{v}-{k}", "S1-HGB") for v, k in SYSTEMS] + [(f"{v}-{k}", "S2") for v, k in SYSTEMS]
+    pairs += [("full-hgb", "full-lr"), ("full-hgb", "feat-hgb"), ("full-lr", "feat-lr")]
+    lines = ["# Paired bootstrap on the 5-fold predictions (overall MWE F1, 10,000 sentence resamples)", "",
+             f"Sentences: {len(gold):,}. 95% percentile intervals.", "",
+             "| A | B | F1(A) - F1(B) | 95% interval |", "|---|---|---|---|"]
+    for a, b in pairs:
+        point = 100 * (f1(counts[a].sum(0)) - f1(counts[b].sum(0)))
+        lo, hi = 100 * np.percentile(boot[a] - boot[b], [2.5, 97.5])
+        lines.append(f"| {a} | {b} | {point:+.2f} | [{lo:+.2f}, {hi:+.2f}] |")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--stage", choices=("cv", "dev", "all"), default="all")
+    ap.add_argument("--stage", choices=("cv", "dev", "bootstrap", "all"), default="all")
     ap.add_argument("--reuse", action="store_true", help="cv: reuse the cached fold tables")
     ap.add_argument("--limit", type=int, help="smoke test: first N train sentences, results/s2_probs_smoke")
     args = ap.parse_args()
@@ -190,9 +213,13 @@ def main() -> None:
         run_cv(cfg, train, tables, light)
     if args.stage in ("dev", "all"):
         run_dev(cfg, bg, train, dev, probs_dir, light)
-    report = summary(cfg)
     out = Path(cfg["paths"]["results_dir"]) / f"hybrid{TAG}"
     out.mkdir(parents=True, exist_ok=True)
+    if args.stage in ("bootstrap", "all"):
+        boot = cv_bootstrap(cfg, train)
+        (out / "bootstrap.md").write_text(boot, encoding="utf-8")
+        print(boot)
+    report = summary(cfg)
     (out / "summary.md").write_text(report, encoding="utf-8")
     print(report)
 
