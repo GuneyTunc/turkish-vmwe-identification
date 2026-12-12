@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=840/1217=0.6902 R=840/1169=0.7186 F=0.7041
+* Tok-based: P=1791/2512=0.7130 R=1791/2435=0.7355 F=0.7241
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=528/1169=45% pred=545/1217=45%
+* LVC.full: MWE-based: P=383/545=0.7028 R=383/528=0.7254 F=0.7139
+* LVC.full: Tok-based: P=792/1103=0.7180 R=792/1069=0.7409 F=0.7293
+* MVC: MWE-proportion: gold=3/1169=0% pred=0/1217=0%
+* MVC: MWE-based: P=0/0=0.0000 R=0/3=0.0000 F=0.0000
+* MVC: Tok-based: P=0/0=0.0000 R=0/6=0.0000 F=0.0000
+* VID: MWE-proportion: gold=638/1169=55% pred=672/1217=55%
+* VID: MWE-based: P=438/672=0.6518 R=438/638=0.6865 F=0.6687
+* VID: Tok-based: P=959/1409=0.6806 R=959/1360=0.7051 F=0.6927
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1126/1169=96% pred=1178/1217=97%
+* Continuous: MWE-based: P=828/1178=0.7029 R=828/1126=0.7353 F=0.7188
+* Discontinuous: MWE-proportion: gold=43/1169=4% pred=39/1217=3%
+* Discontinuous: MWE-based: P=12/39=0.3077 R=12/43=0.2791 F=0.2927
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1168/1169=100% pred=1217/1217=100%
+* Multi-token: MWE-based: P=840/1217=0.6902 R=840/1168=0.7192 F=0.7044
+* Single-token: MWE-proportion: gold=1/1169=0% pred=0/1217=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/1=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=879/1169=75% pred=915/1217=75%
+* Seen-in-train: MWE-based: P=698/915=0.7628 R=698/879=0.7941 F=0.7781
+* Unseen-in-train: MWE-proportion: gold=290/1169=25% pred=302/1217=25%
+* Unseen-in-train: MWE-based: P=142/302=0.4702 R=142/290=0.4897 F=0.4797
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=596/879=68% pred=582/915=64%
+* Variant-of-train: MWE-based: P=436/582=0.7491 R=436/596=0.7315 F=0.7402
+* Identical-to-train: MWE-proportion: gold=283/879=32% pred=333/915=36%
+* Identical-to-train: MWE-based: P=262/333=0.7868 R=262/283=0.9258 F=0.8506
+
