@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=940/1354=0.6942 R=940/1211=0.7762 F=0.7329
+* Tok-based: P=1967/2777=0.7083 R=1967/2507=0.7846 F=0.7445
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=542/1211=45% pred=633/1354=47%
+* LVC.full: MWE-based: P=420/633=0.6635 R=420/542=0.7749 F=0.7149
+* LVC.full: Tok-based: P=866/1283=0.6750 R=866/1105=0.7837 F=0.7253
+* MVC: MWE-proportion: gold=0/1211=0% pred=1/1354=0%
+* MVC: MWE-based: P=0/1=0.0000 R=0/0=0.0000 F=0.0000
+* MVC: Tok-based: P=0/2=0.0000 R=0/0=0.0000 F=0.0000
+* VID: MWE-proportion: gold=669/1211=55% pred=720/1354=53%
+* VID: MWE-based: P=475/720=0.6597 R=475/669=0.7100 F=0.6839
+* VID: Tok-based: P=999/1492=0.6696 R=999/1402=0.7126 F=0.6904
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1154/1211=95% pred=1338/1354=99%
+* Continuous: MWE-based: P=928/1338=0.6936 R=928/1154=0.8042 F=0.7448
+* Discontinuous: MWE-proportion: gold=57/1211=5% pred=16/1354=1%
+* Discontinuous: MWE-based: P=12/16=0.7500 R=12/57=0.2105 F=0.3288
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1208/1211=100% pred=1354/1354=100%
+* Multi-token: MWE-based: P=940/1354=0.6942 R=940/1208=0.7781 F=0.7338
+* Single-token: MWE-proportion: gold=3/1211=0% pred=0/1354=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/3=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=915/1211=76% pred=1144/1354=84%
+* Seen-in-train: MWE-based: P=829/1144=0.7247 R=829/915=0.9060 F=0.8052
+* Unseen-in-train: MWE-proportion: gold=296/1211=24% pred=210/1354=16%
+* Unseen-in-train: MWE-based: P=111/210=0.5286 R=111/296=0.3750 F=0.4387
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=598/915=65% pred=752/1144=66%
+* Variant-of-train: MWE-based: P=523/752=0.6955 R=523/598=0.8746 F=0.7748
+* Identical-to-train: MWE-proportion: gold=317/915=35% pred=392/1144=34%
+* Identical-to-train: MWE-based: P=306/392=0.7806 R=306/317=0.9653 F=0.8632
+

@@ -1,8 +1,8 @@
 """Step 18: S1+S2 hybrid (vmwe/systems/s1_s2.py) on the 5-fold yardstick and on dev. Never reads test.
 
-Needs results/s2_probs/ from scripts/17 (Colab). Runs locally on CPU (~25 min) because the
-features need the background database. Variants: feat (S2 features) and full (S2 features and
-S2 candidates), each with LR and HGB. The frozen S1 models are neither read nor written.
+Needs results/s2_probs/ from scripts/17 (Colab). Runs locally on CPU (~30 min) because the
+features need the background database. Variants (see vmwe/systems/s1_s2.py): feat, full,
+full30, full10, each with LR and HGB. The frozen S1 models are neither read nor written.
 Outputs: results/cv/s1h-<variant>-<kind>/, results/hybrid/dev/<variant>-<kind>/,
 results/hybrid/summary.md, models/s1h_<variant>_<kind>.joblib.
 """
@@ -24,7 +24,7 @@ from vmwe.cv import K, parse_counts, prf, score_folds, split
 from vmwe.dictionary import build_s1_lexicon, kfold_s1_lexicons
 from vmwe.evaluate import run_official
 from vmwe.systems.s1_hybrid import choose_threshold, make_model, predict_mwes
-from vmwe.systems.s1_s2 import VARIANTS, columns, hybrid_rows, load_probs
+from vmwe.systems.s1_s2 import VARIANTS, columns, hybrid_rows, included, load_probs
 
 KINDS = ("lr", "hgb")
 SYSTEMS = [(v, k) for v in VARIANTS for k in KINDS]
@@ -33,11 +33,10 @@ TAG = ""  # "_smoke" with --limit: every output path gets this suffix
 
 def fit_predict(train_df, table, variant, kind, seed) -> np.ndarray:
     cols = columns(variant)
-    fit = train_df[train_df["s2_only"] == 0] if variant == "feat" else train_df
+    fit = train_df[included(train_df, variant)]
     model = make_model(kind, seed, VARIANTS[variant]).fit(fit[cols], fit["label"])
     proba = model.predict_proba(table[cols])[:, 1]
-    if variant == "feat":
-        proba[table["s2_only"].to_numpy() == 1] = 0.0  # S2-only candidates do not exist in this variant
+    proba[~included(table, variant)] = 0.0  # candidates this variant does not generate
     return model, proba
 
 
@@ -122,7 +121,9 @@ def run_dev(cfg, bg, train, dev, probs_dir: Path, light) -> None:
                                                                           index=False)
         joblib.dump({"model": model, "threshold": threshold, "kind": kind, "variant": variant,
                      "columns": columns(variant)}, models / f"s1h_{variant}_{kind}{TAG}.joblib")
+        dev_df[f"p_{variant}_{kind}"] = proba
         print(f"dev {variant}-{kind}: threshold {threshold:.3f}", flush=True)
+    dev_df.to_parquet(work / f"hybrid{TAG}_dev.parquet", index=False)  # for scripts/19
 
 
 def cv_row(path: Path) -> dict[str, tuple[str, str, str]]:

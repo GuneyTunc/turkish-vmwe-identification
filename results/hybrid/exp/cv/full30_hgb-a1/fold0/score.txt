@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=885/1227=0.7213 R=885/1169=0.7571 F=0.7387
+* Tok-based: P=1852/2523=0.7340 R=1852/2435=0.7606 F=0.7471
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=528/1169=45% pred=562/1227=46%
+* LVC.full: MWE-based: P=391/562=0.6957 R=391/528=0.7405 F=0.7174
+* LVC.full: Tok-based: P=803/1136=0.7069 R=803/1069=0.7512 F=0.7283
+* MVC: MWE-proportion: gold=3/1169=0% pred=0/1227=0%
+* MVC: MWE-based: P=0/0=0.0000 R=0/3=0.0000 F=0.0000
+* MVC: Tok-based: P=0/0=0.0000 R=0/6=0.0000 F=0.0000
+* VID: MWE-proportion: gold=638/1169=55% pred=665/1227=54%
+* VID: MWE-based: P=455/665=0.6842 R=455/638=0.7132 F=0.6984
+* VID: Tok-based: P=966/1387=0.6965 R=966/1360=0.7103 F=0.7033
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1126/1169=96% pred=1208/1227=98%
+* Continuous: MWE-based: P=873/1208=0.7227 R=873/1126=0.7753 F=0.7481
+* Discontinuous: MWE-proportion: gold=43/1169=4% pred=19/1227=2%
+* Discontinuous: MWE-based: P=12/19=0.6316 R=12/43=0.2791 F=0.3871
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1168/1169=100% pred=1227/1227=100%
+* Multi-token: MWE-based: P=885/1227=0.7213 R=885/1168=0.7577 F=0.7390
+* Single-token: MWE-proportion: gold=1/1169=0% pred=0/1227=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/1=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=879/1169=75% pred=1017/1227=83%
+* Seen-in-train: MWE-based: P=769/1017=0.7561 R=769/879=0.8749 F=0.8112
+* Unseen-in-train: MWE-proportion: gold=290/1169=25% pred=210/1227=17%
+* Unseen-in-train: MWE-based: P=116/210=0.5524 R=116/290=0.4000 F=0.4640
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=596/879=68% pred=669/1017=66%
+* Variant-of-train: MWE-based: P=494/669=0.7384 R=494/596=0.8289 F=0.7810
+* Identical-to-train: MWE-proportion: gold=283/879=32% pred=348/1017=34%
+* Identical-to-train: MWE-based: P=275/348=0.7902 R=275/283=0.9717 F=0.8716
+

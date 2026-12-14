@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=930/1322=0.7035 R=930/1156=0.8045 F=0.7506
+* Tok-based: P=1917/2696=0.7111 R=1917/2380=0.8055 F=0.7553
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=563/1156=49% pred=639/1322=48%
+* LVC.full: MWE-based: P=466/639=0.7293 R=466/563=0.8277 F=0.7754
+* LVC.full: Tok-based: P=941/1288=0.7306 R=941/1136=0.8283 F=0.7764
+* MVC: MWE-proportion: gold=0/1156=0% pred=1/1322=0%
+* MVC: MWE-based: P=0/1=0.0000 R=0/0=0.0000 F=0.0000
+* MVC: Tok-based: P=0/2=0.0000 R=0/0=0.0000 F=0.0000
+* VID: MWE-proportion: gold=593/1156=51% pred=682/1322=52%
+* VID: MWE-based: P=424/682=0.6217 R=424/593=0.7150 F=0.6651
+* VID: Tok-based: P=892/1406=0.6344 R=892/1244=0.7170 F=0.6732
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1118/1156=97% pred=1307/1322=99%
+* Continuous: MWE-based: P=921/1307=0.7047 R=921/1118=0.8238 F=0.7596
+* Discontinuous: MWE-proportion: gold=38/1156=3% pred=15/1322=1%
+* Discontinuous: MWE-based: P=9/15=0.6000 R=9/38=0.2368 F=0.3396
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1156/1156=100% pred=1322/1322=100%
+* Multi-token: MWE-based: P=930/1322=0.7035 R=930/1156=0.8045 F=0.7506
+* Single-token: MWE-proportion: gold=0/1156=0% pred=0/1322=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/0=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=901/1156=78% pred=1154/1322=87%
+* Seen-in-train: MWE-based: P=856/1154=0.7418 R=856/901=0.9501 F=0.8331
+* Unseen-in-train: MWE-proportion: gold=255/1156=22% pred=168/1322=13%
+* Unseen-in-train: MWE-based: P=74/168=0.4405 R=74/255=0.2902 F=0.3499
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=580/901=64% pred=763/1154=66%
+* Variant-of-train: MWE-based: P=540/763=0.7077 R=540/580=0.9310 F=0.8042
+* Identical-to-train: MWE-proportion: gold=321/901=36% pred=391/1154=34%
+* Identical-to-train: MWE-based: P=316/391=0.8082 R=316/321=0.9844 F=0.8876
+

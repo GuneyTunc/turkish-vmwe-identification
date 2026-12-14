@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=923/1292=0.7144 R=923/1211=0.7622 F=0.7375
+* Tok-based: P=1916/2636=0.7269 R=1916/2507=0.7643 F=0.7451
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=542/1211=45% pred=619/1292=48%
+* LVC.full: MWE-based: P=421/619=0.6801 R=421/542=0.7768 F=0.7252
+* LVC.full: Tok-based: P=870/1255=0.6932 R=870/1105=0.7873 F=0.7373
+* MVC: MWE-proportion: gold=0/1211=0% pred=1/1292=0%
+* MVC: MWE-based: P=0/1=0.0000 R=0/0=0.0000 F=0.0000
+* MVC: Tok-based: P=0/2=0.0000 R=0/0=0.0000 F=0.0000
+* VID: MWE-proportion: gold=669/1211=55% pred=672/1292=52%
+* VID: MWE-based: P=474/672=0.7054 R=474/669=0.7085 F=0.7069
+* VID: Tok-based: P=984/1379=0.7136 R=984/1402=0.7019 F=0.7077
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1154/1211=95% pred=1276/1292=99%
+* Continuous: MWE-based: P=914/1276=0.7163 R=914/1154=0.7920 F=0.7523
+* Discontinuous: MWE-proportion: gold=57/1211=5% pred=16/1292=1%
+* Discontinuous: MWE-based: P=9/16=0.5625 R=9/57=0.1579 F=0.2466
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1208/1211=100% pred=1292/1292=100%
+* Multi-token: MWE-based: P=923/1292=0.7144 R=923/1208=0.7641 F=0.7384
+* Single-token: MWE-proportion: gold=3/1211=0% pred=0/1292=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/3=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=915/1211=76% pred=1141/1292=88%
+* Seen-in-train: MWE-based: P=829/1141=0.7266 R=829/915=0.9060 F=0.8064
+* Unseen-in-train: MWE-proportion: gold=296/1211=24% pred=151/1292=12%
+* Unseen-in-train: MWE-based: P=94/151=0.6225 R=94/296=0.3176 F=0.4206
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=598/915=65% pred=746/1141=65%
+* Variant-of-train: MWE-based: P=520/746=0.6971 R=520/598=0.8696 F=0.7738
+* Identical-to-train: MWE-proportion: gold=317/915=35% pred=395/1141=35%
+* Identical-to-train: MWE-based: P=309/395=0.7823 R=309/317=0.9748 F=0.8680
+

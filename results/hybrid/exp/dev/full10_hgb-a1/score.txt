@@ -1,0 +1,36 @@
+## Global evaluation
+* MWE-based: P=394/575=0.6852 R=394/466=0.8455 F=0.7570
+* Tok-based: P=823/1182=0.6963 R=823/970=0.8485 F=0.7649
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=216/466=46% pred=270/575=47%
+* LVC.full: MWE-based: P=186/270=0.6889 R=186/216=0.8611 F=0.7654
+* LVC.full: Tok-based: P=377/545=0.6917 R=377/440=0.8568 F=0.7655
+* VID: MWE-proportion: gold=250/466=54% pred=305/575=53%
+* VID: MWE-based: P=195/305=0.6393 R=195/250=0.7800 F=0.7027
+* VID: Tok-based: P=420/637=0.6593 R=420/530=0.7925 F=0.7198
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=441/466=95% pred=554/575=96%
+* Continuous: MWE-based: P=383/554=0.6913 R=383/441=0.8685 F=0.7698
+* Discontinuous: MWE-proportion: gold=25/466=5% pred=21/575=4%
+* Discontinuous: MWE-based: P=11/21=0.5238 R=11/25=0.4400 F=0.4783
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=466/466=100% pred=575/575=100%
+* Multi-token: MWE-based: P=394/575=0.6852 R=394/466=0.8455 F=0.7570
+* Single-token: MWE-proportion: gold=0/466=0% pred=0/575=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/0=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=369/466=79% pred=489/575=85%
+* Seen-in-train: MWE-based: P=352/489=0.7198 R=352/369=0.9539 F=0.8205
+* Unseen-in-train: MWE-proportion: gold=97/466=21% pred=86/575=15%
+* Unseen-in-train: MWE-based: P=42/86=0.4884 R=42/97=0.4330 F=0.4590
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=231/369=63% pred=316/489=65%
+* Variant-of-train: MWE-based: P=215/316=0.6804 R=215/231=0.9307 F=0.7861
+* Identical-to-train: MWE-proportion: gold=138/369=37% pred=173/489=35%
+* Identical-to-train: MWE-based: P=137/173=0.7919 R=137/138=0.9928 F=0.8810
+

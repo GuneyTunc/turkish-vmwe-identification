@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=957/1397=0.6850 R=957/1211=0.7903 F=0.7339
+* Tok-based: P=2001/2858=0.7001 R=2001/2507=0.7982 F=0.7459
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=542/1211=45% pred=671/1397=48%
+* LVC.full: MWE-based: P=439/671=0.6542 R=439/542=0.8100 F=0.7238
+* LVC.full: Tok-based: P=911/1356=0.6718 R=911/1105=0.8244 F=0.7403
+* MVC: MWE-proportion: gold=0/1211=0% pred=1/1397=0%
+* MVC: MWE-based: P=0/1=0.0000 R=0/0=0.0000 F=0.0000
+* MVC: Tok-based: P=0/2=0.0000 R=0/0=0.0000 F=0.0000
+* VID: MWE-proportion: gold=669/1211=55% pred=725/1397=52%
+* VID: MWE-based: P=489/725=0.6745 R=489/669=0.7309 F=0.7016
+* VID: Tok-based: P=1024/1500=0.6827 R=1024/1402=0.7304 F=0.7057
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1154/1211=95% pred=1366/1397=98%
+* Continuous: MWE-based: P=939/1366=0.6874 R=939/1154=0.8137 F=0.7452
+* Discontinuous: MWE-proportion: gold=57/1211=5% pred=31/1397=2%
+* Discontinuous: MWE-based: P=18/31=0.5806 R=18/57=0.3158 F=0.4091
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1208/1211=100% pred=1397/1397=100%
+* Multi-token: MWE-based: P=957/1397=0.6850 R=957/1208=0.7922 F=0.7347
+* Single-token: MWE-proportion: gold=3/1211=0% pred=0/1397=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/3=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=915/1211=76% pred=1190/1397=85%
+* Seen-in-train: MWE-based: P=849/1190=0.7134 R=849/915=0.9279 F=0.8067
+* Unseen-in-train: MWE-proportion: gold=296/1211=24% pred=207/1397=15%
+* Unseen-in-train: MWE-based: P=108/207=0.5217 R=108/296=0.3649 F=0.4294
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=598/915=65% pred=790/1190=66%
+* Variant-of-train: MWE-based: P=539/790=0.6823 R=539/598=0.9013 F=0.7767
+* Identical-to-train: MWE-proportion: gold=317/915=35% pred=400/1190=34%
+* Identical-to-train: MWE-based: P=310/400=0.7750 R=310/317=0.9779 F=0.8647
+

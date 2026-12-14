@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from vmwe.lexicon import build_train_lexicon
-from vmwe.systems.s1_s2 import (VARIANTS, anchor_of, hybrid_rows, load_probs, s2_features,
+from vmwe.systems.s1_s2 import (VARIANTS, anchor_of, decode_relaxed, hybrid_rows, load_probs, s2_features,
                                 variant_rows)
 from vmwe.systems.s2_berturk import TAG_ID, TAGS
 
@@ -54,3 +54,15 @@ def test_hybrid_rows_add_s2_only_candidates(sample, cfg, tmp_path):
     assert len(variant_rows(df, "feat")) == len(df) - 1
     gold = df[(df.sent_idx == 0) & (df.token_ids == "5 8")].iloc[0]
     assert gold["label"] == 1 and gold["s2_only"] == 0.0 and gold["s2_exact"] == 0.0
+
+
+def test_relaxed_decoding_tags_weaker_tokens():
+    p = _probs(3, {1: "B-VID"})
+    p[1] = [0.75, 0.05, 0.15, 0.03, 0.02]  # non-O mass 0.25: below 0.3, above 0.1
+    assert decode_relaxed(p, 0.3) == []
+    assert [m.token_ids for m in decode_relaxed(p, 0.1)] == [(1, 2)]
+
+
+def test_variants_admit_s2_levels():
+    df = pd.DataFrame({"s2_only": [0.0, 1.0, 1.0, 1.0], "s2_level": [-1, 0, 1, 2]})
+    assert [len(variant_rows(df, v)) for v in ("feat", "full", "full30", "full10")] == [1, 2, 3, 4]

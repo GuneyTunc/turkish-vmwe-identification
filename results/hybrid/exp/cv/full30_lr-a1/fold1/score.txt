@@ -1,0 +1,39 @@
+## Global evaluation
+* MWE-based: P=918/1299=0.7067 R=918/1125=0.8160 F=0.7574
+* Tok-based: P=1882/2655=0.7089 R=1882/2329=0.8081 F=0.7552
+
+## Per-category evaluation (partition of Global)
+* LVC.full: MWE-proportion: gold=519/1125=46% pred=602/1299=46%
+* LVC.full: MWE-based: P=424/602=0.7043 R=424/519=0.8170 F=0.7565
+* LVC.full: Tok-based: P=856/1212=0.7063 R=856/1052=0.8137 F=0.7562
+* MVC: MWE-proportion: gold=2/1125=0% pred=0/1299=0%
+* MVC: MWE-based: P=0/0=0.0000 R=0/2=0.0000 F=0.0000
+* MVC: Tok-based: P=0/0=0.0000 R=0/4=0.0000 F=0.0000
+* VID: MWE-proportion: gold=604/1125=54% pred=697/1299=54%
+* VID: MWE-based: P=457/697=0.6557 R=457/604=0.7566 F=0.7025
+* VID: Tok-based: P=950/1443=0.6584 R=950/1273=0.7463 F=0.6996
+
+## MWE continuity (partition of Global)
+* Continuous: MWE-proportion: gold=1092/1125=97% pred=1284/1299=99%
+* Continuous: MWE-based: P=909/1284=0.7079 R=909/1092=0.8324 F=0.7652
+* Discontinuous: MWE-proportion: gold=33/1125=3% pred=15/1299=1%
+* Discontinuous: MWE-based: P=9/15=0.6000 R=9/33=0.2727 F=0.3750
+
+## Number of tokens (partition of Global)
+* Multi-token: MWE-proportion: gold=1125/1125=100% pred=1299/1299=100%
+* Multi-token: MWE-based: P=918/1299=0.7067 R=918/1125=0.8160 F=0.7574
+* Single-token: MWE-proportion: gold=0/1125=0% pred=0/1299=0%
+* Single-token: MWE-based: P=0/0=0.0000 R=0/0=0.0000 F=0.0000
+
+## Whether seen in train (partition of Global)
+* Seen-in-train: MWE-proportion: gold=854/1125=76% pred=1130/1299=87%
+* Seen-in-train: MWE-based: P=807/1130=0.7142 R=807/854=0.9450 F=0.8135
+* Unseen-in-train: MWE-proportion: gold=271/1125=24% pred=169/1299=13%
+* Unseen-in-train: MWE-based: P=111/169=0.6568 R=111/271=0.4096 F=0.5045
+
+## Whether identical to train (partition of Seen-in-train)
+* Variant-of-train: MWE-proportion: gold=565/854=66% pred=767/1130=68%
+* Variant-of-train: MWE-based: P=525/767=0.6845 R=525/565=0.9292 F=0.7883
+* Identical-to-train: MWE-proportion: gold=289/854=34% pred=363/1130=32%
+* Identical-to-train: MWE-based: P=282/363=0.7769 R=282/289=0.9758 F=0.8650
+
