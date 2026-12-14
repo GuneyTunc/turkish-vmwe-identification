@@ -38,7 +38,8 @@ def main() -> None:
              "Agreement with the corpus columns: "
              + ", ".join(f"{k} {100 * v / len(pairs):.1f}%" for k, v in agree.items()), "",
              "| System | Input | " + " | ".join(cols) + " |", "|---" * (len(cols) + 2) + "|"]
-    for name, system in (("S0", "s0"), ("S1-LR", "s1"), ("S1-HGB", "s1-hgb")):
+    for name, system in (("S0", "s0"), ("S1-LR", "s1"), ("S1-HGB", "s1-hgb"), ("S2", "s2"),
+                         ("S1+S2", "s1s2")):
         predict = get_predictor(system)
         for label, sents in (("corpus", dev), ("Stanza", parsed)):
             out = out_root / f"{system}_{label.lower()}"
