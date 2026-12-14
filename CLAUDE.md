@@ -64,6 +64,7 @@ results/               # tahmin .cupt dosyaları ve skor raporları
 ```
 - Dondurulan S1 yapılandırması (2026-12-08): eğitim sözlüğü + Vikisözlük "Türkçe deyimler" (`in_dict` özniteliği), model başına tek eşik. S0 yalnızca eğitim sözlüğünü kullanır. Görülmüş/görülmemiş için ayrı eşik denendi, benimsenmedi (`results/experiments/summary.md`).
 - **Final test yapıldı (2026-12-08)**: s0, s1, s1-hgb birer kez çalıştırıldı (`results/test/summary.md`). Bundan sonra test sonucuna bakarak ayar/seçim yapılmaz.
+- **İkinci test turu (2026-12-14)**: s2 ve s1s2 (dondurulmuş hibrit) birer kez çalıştırıldı; MWE F1 S2 74,03, S1+S2 76,72 (`results/test/summary.md`, `analysis.md`). Bu ikisi test önceden görüldükten sonra geliştirildi; raporda böyle belirtilir. Artık test kilitli beş sistemin hiçbiri yeniden çalıştırılamaz.
 - **Dondurulmuş sistem** (git etiketi `s1-frozen`): `scripts/11_freeze_manifest.py --verify` ile denetlenir; modellerin yedeği `models/frozen/`, paket sürümleri `requirements-lock.txt`. `05`/`06` yeniden çalıştırılırsa modellerin üzerine yazılır; S2 ve yeni S1 denemeleri ayrı dosya/klasör adlarıyla yapılır.
 - Dondurma sonrası ölçümler: `07_final_test.py --analyze-saved` (bootstrap; train+dev'e göre görülmemiş), `12_parsed_input.py` (dev, Stanza girdisi), `13_literal_idiomatic.py` (gerçek/mecaz; `data/raw/turkish_idioms/`, github.com/coltekin/turkish-idioms, CC BY 4.0).
 - PARSEME 1.2'den beri "görülmemiş" train+dev'e göre tanımlıdır; yayınlarla karşılaştırırken `results/test/analysis.md` değerleri kullanılır.

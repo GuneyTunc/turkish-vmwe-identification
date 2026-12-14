@@ -123,7 +123,7 @@ def analyze_saved() -> None:
 
     cfg = load_config()
     results = Path(cfg["paths"]["results_dir"]) / "test"
-    names = {"S0": "s0", "S1-LR": "s1", "S1-HGB": "s1-hgb"}
+    names = {"S0": "s0", "S1-LR": "s1", "S1-HGB": "s1-hgb", "S2": "s2", "S1+S2": "s1s2"}
     missing = [d for d in names.values() if not (results / d / "pred.cupt").exists()]
     if missing:
         raise SystemExit(f"No saved predictions for {missing}. Test was not read.")
