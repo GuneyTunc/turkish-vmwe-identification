@@ -1,0 +1,44 @@
+{
+  "python": "3.13.14",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pyarrow": "26.0.1",
+    "torch": "2.6.0+cu124",
+    "transformers": "not installed"
+  },
+  "system": {
+    "variant": "full",
+    "kind": "hgb",
+    "s2_category": true,
+    "threshold": 0.825,
+    "source": "s1h_full_hgb.joblib"
+  },
+  "sha256": {
+    "bundle": "5c5cff0dcf33b78e44c7f2797913df3d6b170bdf096733cd920cb5ec6c7dd61c",
+    "dictionary_entries": "a1500ee22324075b25a39c83ab91549c9cb74f9af82c0adf637239d03b5ece3d",
+    "background_db": "f28d2dbe183d2f0587640391fdf705e65e2d1ff27294af00f316eb95bc5fb78b",
+    "train": "66dad4d140c45506f7458c70dd6730844f900e512f37ef9bc8b68bc0a9ab6069",
+    "dev": "1d84343c7ba2ea702d495aea8ef3b1d27d975a7b1f0b33556d3878a92a901cb3",
+    "config": "8f6a289eca4dddaac9dd3764c8351e396c0952dd936aaa8c4825a15010aac4b4",
+    "evaluator": "4342df6896dfbd7048e3b342cbdc828176705fc53d5a77ecb8509a775a28522f",
+    "s2_probs_fold0": "81b583698303c669d1fac7ba4b5390c1bc6d76e1db519545c3bea3862a358b10",
+    "s2_probs_fold1": "35371043658e4738056a25f28409f2b9204d6fb4d9218058f57ed2e270794cfa",
+    "s2_probs_fold2": "635abd781c484c800f1183096296d4d4fa72f1c78ac05d84e84eddd2c08aa312",
+    "s2_probs_fold3": "df2e7f11e024914b056fc429e26f3106d37901656e9adbb684ad1e77dcc757c5",
+    "s2_probs_fold4": "a058c8482a892a83dbf43e830fdad2a2a955b673b97ef0f25b256296d41bf1bf",
+    "s2_probs_full": "c4ebdf29ecd58578f3c55e4596ed60dfe7d6bc803a50de494cd44d9750f54215",
+    "s2_probs_pair01": "3d6d932b6b755737d573db607e174b262bb59bff28241b53e633c3056377c1ca",
+    "s2_probs_pair02": "e9f59f559f47cc97ba010ab8a35f5fbde1ce2216f921cef16d112503e162acb8",
+    "s2_probs_pair03": "59c3ce4815b493eab1403d1b9ace6970aed4ba310cd99a055c9572a7977b871b",
+    "s2_probs_pair04": "22ab071eda6f2bc91f42988ac5091199f1abeca97502402cad13efa7ac70447d",
+    "s2_probs_pair12": "a59e76c0103f06bec556c0102f2d01e2638375ae006fe16ea7bc6330fa15323c",
+    "s2_probs_pair13": "4663dfc75eac8ac886894cd617afc4fd23a1c6222d68bd29ef47a6f8ac80a183",
+    "s2_probs_pair14": "dcbc2ef8c3744a982ed4167d87f8c1b154a5c27f668f82d10902014b72a35413",
+    "s2_probs_pair23": "04b2e1a2b7d1d0a33c8afd9375b3c2df9b357a0af0006f1c35aa07637536d95e",
+    "s2_probs_pair24": "dc6c0a4e3536d94b9fea65ec2579b1b5393b6f42e8f9aeb21023f0eb3ac0e877",
+    "s2_probs_pair34": "00710c2dc83e06401182ea83c4316b33da0f168102eaf0200d0f815f11e0ada1"
+  }
+}

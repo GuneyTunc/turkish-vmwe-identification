@@ -114,3 +114,39 @@ def variant_rows(df: pd.DataFrame, variant: str) -> pd.DataFrame:
 
 def columns(variant: str) -> list[str]:
     return VARIANTS[variant] + CATEGORICAL
+
+
+def category(row: dict, light_verbs: set[str], s2_category: bool) -> str:
+    """Seen types keep their training majority; unseen ones follow S2 (or the light-verb rule)."""
+    from ..categorize import categorize
+
+    seen_cat = row.get("seen_category")
+    if not s2_category or (isinstance(seen_cat, str) and seen_cat):
+        return categorize(row, light_verbs)
+    return "VID" if row["s2_vid_share"] >= 0.5 else "LVC.full"
+
+
+def decide(df: pd.DataFrame, proba: np.ndarray, threshold: float, n_sentences: int,
+           light_verbs: set[str], s2_category: bool = True) -> list[list]:
+    """Accepted candidates -> non-overlapping MWEs per sentence (as s1_hybrid.predict_mwes)."""
+    from ..predict import resolve
+
+    per_sent: dict[int, list] = {}
+    for row, p in zip(df.to_dict("records"), proba):
+        if p >= threshold:
+            ids = tuple(int(i) for i in row["token_ids"].split())
+            per_sent.setdefault(row["sent_idx"], []).append(
+                (ids, category(row, light_verbs, s2_category), float(p)))
+    return [resolve(per_sent.get(i, [])) for i in range(n_sentences)]
+
+
+def predict_sentences(sentences: list[Sentence], cfg: dict, lexicon, bg, bundle: dict,
+                      probs: list[np.ndarray]) -> list[list]:
+    """End-to-end hybrid prediction with a frozen bundle and S2 probabilities for `sentences`."""
+    df = pd.DataFrame(hybrid_rows(sentences, cfg, lexicon, bg, probs))
+    if df.empty:
+        return [[] for _ in sentences]
+    proba = bundle["model"].predict_proba(df[bundle["columns"]])[:, 1]
+    proba[~included(df, bundle["variant"])] = 0.0
+    return decide(df, proba, bundle["threshold"], len(sentences), set(cfg["light_verbs"]),
+                  bundle["s2_category"])

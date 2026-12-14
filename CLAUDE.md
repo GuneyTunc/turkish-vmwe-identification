@@ -20,6 +20,7 @@ Türkçe cümlelerde fiil merkezli çok kelimeli yapıları (deyim = **VID**, ha
 2. Aday üretimi: **bağımlılık ağacı**, iki yönlü: fiilin bağımlıları (`configs/default.yaml` → `candidates.deprels`) ve fiilin kendisinin isme bağlandığı durumlar (`head_deprels`: `compound`, `compound:lvc`, `acl`; PARSEME TR ağaçlarında isim çoğu zaman baştır, örn. "kabul et") ∪ sözlük eşleme (lemma kümesi + kanonik hal eki). Kayan pencere kullanılmaz. Dev kapsaması %91,8; 3+ bileşenli VMWE'ler yalnızca sözlükle yakalanır.
 3. Öznitelikler: eğitimde görülme, deyimleşme oranı, sözlükte bulunma, NPMI/LLR/T-skoru (fiil-bağımlı sayımlarından), morfolojik donukluk; örnek düzeyinde kanonik biçime uyum, ismin niteleyicisi, açık özne, deprel, mesafe.
 4. Karar: lojistik regresyon (+ HistGradientBoosting karşılaştırma). Kategori: hafif fiil listesi + eylemsi isim → LVC.full, aksi hâlde VID.
+   - **Güncelleme (2026-12-14, kullanıcı onayıyla):** S1+S2 hibritinde görülmemiş adayların kategorisi S2'den (BERTurk VID/LVC olasılık payı) alınır; görülmüş tipler eğitimdeki çoğunluk kategorisini korur. Gerekçe: 5 katlı ölçümde kategorili F1 +1,13 [+0,85, +1,42] (`results/hybrid/exp/bootstrap.md`). S1 (dondurulmuş) hafif fiil kuralını kullanmaya devam eder.
 5. Sistemler: **S0** Seen2Seen benzeri temel çizgi, **S1** hibrit sistem, **S2** BERTurk (isteğe bağlı, 5. hafta).
 
 ## Deney disiplini
@@ -57,7 +58,7 @@ results/               # tahmin .cupt dosyaları ve skor raporları
 .venv/Scripts/python.exe scripts/09_build_dictionary.py  # Vikisözlük deyimleri -> data/raw/lexicons/ (05'ten ÖNCE)
 .venv/Scripts/python.exe scripts/05_build_features.py   # öznitelik tabloları (~40 sn) -> data/processed/features_*.parquet
 .venv/Scripts/python.exe scripts/06_train_s1.py         # S1 LR + HGB, eşik dev'de -> models/, results/s1/dev/summary.md
-.venv/Scripts/python.exe scripts/07_final_test.py --system s0 --confirm-final  # YALNIZCA final (s0 | s1 | s1-hgb)
+.venv/Scripts/python.exe scripts/07_final_test.py --system s0 --confirm-final  # YALNIZCA final (s0 | s1 | s1-hgb | s1s2)
 .venv/Scripts/python.exe scripts/08_error_analysis.py   # dev hata analizi -> results/s1/dev/error_analysis.md
 .venv/Scripts/python.exe scripts/10_experiments.py      # dev: sözlük × eşik deneyleri -> results/experiments/
 ```
@@ -70,6 +71,8 @@ results/               # tahmin .cupt dosyaları ve skor raporları
 - **S2 (BERTurk)**: `scripts/15_s2_berturk.py --stage dev|cv`; Colab paketi `scripts/16_make_colab_bundle.py` -> `colab/` (zip git'e girmez, test içermez). Kod değişirse paket yeniden üretilir. `requirements-s2.txt`.
 - S2 sonuçları (Colab, 5 epoch): 5 katlı ölçümde genel F1 71,60, görülmemiş F1 44,67 (S1-HGB 24,41); dev 72,21 (`results/cv/s2/`, `results/s2/dev/`).
 - **S1+S2 hibriti** (`src/vmwe/systems/s1_s2.py`): S1 adaylarına BERTurk olasılık öznitelikleri (`feat`) ve ayrıca S2'nin bulup S1'in üretmediği aday kümeleri (`full`). Olasılıklar cümleyi eğitimde görmemiş modellerden gelir: `scripts/17_s2_probs.py` (Colab, `colab/S2_Hybrid_Probs.ipynb`; 16 model: fold<f>, pair<a><b>, full) -> `results/s2_probs/*.parquet` (git'e girmez). Ardından yerelde `scripts/18_hybrid.py` (~25 dk) -> `results/cv/s1h-*`, `results/hybrid/`, `models/s1h_*.joblib`. Smoke: her iki betikte `--limit N`.
+- Hibrit karar deneyleri (`scripts/19_hybrid_experiments.py`, `results/hybrid/exp/`): A1 görülmüş/görülmemiş ayrı eşik ve A3 düşük güvenli S2 adayları (full30/full10) anlamlı kazanç vermedi, benimsenmedi; A2 (S2 kategorisi) benimsendi.
+- **Dondurulmuş hibrit** (2026-12-14, git etiketi `hybrid-frozen`): full + HGB + tek eşik 0,825 + görülmemişte S2 kategorisi. `scripts/20_freeze_hybrid.py` -> `models/frozen/s1h_frozen.joblib`, `results/frozen/hybrid_manifest.json`; `--verify` ile denetlenir. Teste gitmeden önce Drive'daki `output/models/s2_berturk` indirilip `models/s2_berturk/`e konur ve `--add-s2-model` ile (dev olasılıklarını yeniden üretme kontrolü) kaydedilir. Test: `07_final_test.py --system s1s2 --confirm-final` (yerel GPU, `transformers` gerekir).
 - Kategori kuralı (`categorize.py`): görülmüş tip → eğitimdeki çoğunluk kategorisi; görülmemişte hafif fiil + (eğitimde LVC ismi ya da eğitimde hiç görülmemiş isim) → LVC.full, aksi hâlde VID.
 - `load_split(cfg, "test")` bilerek hata verir; test kümesini yalnızca `07_final_test.py` okur ve her sistem için `results/test/<sistem>.lock` yazar.
 - Eğitim adayları 5 katlı sözlükle üretilir (`kfold_lexicons`); aksi hâlde her eğitim pozitifi "görülmüş" görünür ve sınıflandırıcı görülmemiş ifadeleri öğrenemez.

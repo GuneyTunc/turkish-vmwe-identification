@@ -16,7 +16,7 @@ from vmwe.cupt import load_split, write_cupt
 from vmwe.evaluate import run_official
 from vmwe.lexicon import build_train_lexicon
 
-SYSTEMS = ("s0", "s1", "s1-hgb", "s2")
+SYSTEMS = ("s0", "s1", "s1-hgb", "s2", "s1s2")
 
 
 def get_predictor(system: str):
@@ -49,6 +49,46 @@ def get_predictor(system: str):
             lexicon = build_s1_lexicon(cfg, train)
             bg = BackgroundStats(Path(cfg["paths"]["background_db"]))
             return s1_hybrid.predict_sentences(test, cfg, lexicon, bg, bundle)
+        return run
+    if system == "s1s2":
+        import json
+
+        import joblib
+
+        from vmwe.background import BackgroundStats
+        from vmwe.dictionary import build_s1_lexicon
+        from vmwe.systems import s1_s2
+
+        cfg = load_config()
+        bundle_path = Path(cfg["paths"]["models_dir"]) / "frozen" / "s1h_frozen.joblib"
+        manifest = Path(cfg["paths"]["results_dir"]) / "frozen" / "hybrid_manifest.json"
+        model_dir = Path(cfg["paths"]["models_dir"]) / "s2_berturk"
+        if not bundle_path.exists() or not manifest.exists():
+            raise SystemExit("Hybrid is not frozen; run scripts/20_freeze_hybrid.py. Test was not read.")
+        if not any(k.startswith("s2_model_") for k in json.loads(manifest.read_text())["sha256"]):
+            raise SystemExit("S2 model not recorded; run scripts/20_freeze_hybrid.py --add-s2-model. "
+                             "Test was not read.")
+        import subprocess
+        import sys
+
+        check = subprocess.run([sys.executable, "scripts/20_freeze_hybrid.py", "--verify"],
+                               capture_output=True, text=True)
+        if check.returncode != 0:
+            raise SystemExit(f"Frozen hybrid check failed: {check.stderr.strip()} Test was not read.")
+        import torch
+        from transformers import AutoModelForTokenClassification, AutoTokenizer
+
+        from vmwe.systems.s2_berturk import token_probs
+
+        bundle = joblib.load(bundle_path)
+
+        def run(cfg, train, test):
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+            model = AutoModelForTokenClassification.from_pretrained(model_dir).to(device)
+            probs = token_probs(model, AutoTokenizer.from_pretrained(model_dir), test, device)
+            lexicon = build_s1_lexicon(cfg, train)
+            bg = BackgroundStats(Path(cfg["paths"]["background_db"]))
+            return s1_s2.predict_sentences(test, cfg, lexicon, bg, bundle, probs)
         return run
     raise SystemExit(f"System {system} is not implemented yet; the test split was not read.")
 
