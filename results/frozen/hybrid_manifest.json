@@ -7,7 +7,7 @@
     "joblib": "1.6.0",
     "pyarrow": "26.0.1",
     "torch": "2.6.0+cu124",
-    "transformers": "not installed"
+    "transformers": "5.27.1"
   },
   "system": {
     "variant": "full",
@@ -39,6 +39,16 @@
     "s2_probs_pair14": "dcbc2ef8c3744a982ed4167d87f8c1b154a5c27f668f82d10902014b72a35413",
     "s2_probs_pair23": "04b2e1a2b7d1d0a33c8afd9375b3c2df9b357a0af0006f1c35aa07637536d95e",
     "s2_probs_pair24": "dc6c0a4e3536d94b9fea65ec2579b1b5393b6f42e8f9aeb21023f0eb3ac0e877",
-    "s2_probs_pair34": "00710c2dc83e06401182ea83c4316b33da0f168102eaf0200d0f815f11e0ada1"
+    "s2_probs_pair34": "00710c2dc83e06401182ea83c4316b33da0f168102eaf0200d0f815f11e0ada1",
+    "s2_model_config.json": "488cba1e9e670f12d1a3ffb819526587b568748ad1770235382407b2d0842f9d",
+    "s2_model_model.safetensors": "393f4405c5d3666b81071079286390f1cba1c930d73bec5eef377af3ba2e4936",
+    "s2_model_special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "s2_model_tokenizer.json": "30a08878a8d7f7edf3360f0e8544c7a6e0d3b24543daea2668b7fe20548297b2",
+    "s2_model_tokenizer_config.json": "a863b0d6fdec6d084c23c89f7d814cabbb263676e2717c3b300dd2084c79652c",
+    "s2_model_vocab.txt": "ca72d2012b1e46ed42f5df2dc9675f9da0b37a481601785cb4dff91f67fcca65"
+  },
+  "s2_model_check": {
+    "max_prob_diff": 7.987022399902344e-06,
+    "identical_tag_share": 1.0
   }
 }

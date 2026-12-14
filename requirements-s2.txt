@@ -1,2 +1,5 @@
-# Extra dependency for S2 (BERTurk); used on Colab, not needed by S0/S1.
-transformers>=4.46,<5
+# Extra dependency for S2 (BERTurk); not needed by S0/S1.
+# Colab used transformers 4.x; the local .venv uses 5.x with huggingface_hub 2.5.0 (kept for
+# `datasets`). Both give the same probabilities: see s2_model_check in
+# results/frozen/hybrid_manifest.json.
+transformers>=4.46,<6
