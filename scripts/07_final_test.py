@@ -50,6 +50,21 @@ def get_predictor(system: str):
             bg = BackgroundStats(Path(cfg["paths"]["background_db"]))
             return s1_hybrid.predict_sentences(test, cfg, lexicon, bg, bundle)
         return run
+    if system == "s2":
+        cfg = load_config()
+        model_dir = Path(cfg["paths"]["models_dir"]) / "s2_berturk"
+        if not (model_dir / "model.safetensors").exists():
+            raise SystemExit(f"{model_dir} missing (download it from Drive). Test was not read.")
+        import torch
+        from transformers import AutoModelForTokenClassification, AutoTokenizer
+
+        from vmwe.systems import s2_berturk
+
+        def run(cfg, train, test):
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+            model = AutoModelForTokenClassification.from_pretrained(model_dir).to(device)
+            return s2_berturk.predict(model, AutoTokenizer.from_pretrained(model_dir), test, device)
+        return run
     if system == "s1s2":
         import json
 
